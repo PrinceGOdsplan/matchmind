@@ -1,0 +1,70 @@
+{
+  "schema": "matchmind.mm_s_weights.v1",
+  "label": "MatchMind S+",
+  "features": [
+    "mm_log_h_over_d",
+    "mm_log_a_over_d",
+    "ss_log_h_over_d",
+    "ss_log_a_over_d"
+  ],
+  "classes": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "coef": [
+    [
+      0.3947712732062822,
+      -0.14222446928437715,
+      0.2300496862759198,
+      -0.2605390751064897
+    ],
+    [
+      -0.24161605139987483,
+      -0.2633379355314233,
+      -0.04406891781161897,
+      -0.014940699865192092
+    ],
+    [
+      -0.15315522180640256,
+      0.40556240481580036,
+      -0.18598076846430509,
+      0.27547977497169335
+    ]
+  ],
+  "intercept": [
+    0.02637764747784594,
+    -0.02774910407906623,
+    0.0013714566012997342
+  ],
+  "fit": {
+    "window": [
+      "2021-07-01",
+      "2026-02-01"
+    ],
+    "rows": 38232,
+    "C": 1.0,
+    "mm_source": "mmp_core.csv (MatchMind+ current core = live forward.py 1X2 recipe)",
+    "ss_source": "strength_system a125a7f ss_predictions.csv (pre-line-up)",
+    "ss_params": {
+      "q": 6e-05,
+      "q_season": 0.01,
+      "rho": 0.85,
+      "v0": 0.04,
+      "sig_m": 0.08,
+      "q_m": 2e-06,
+      "w_xg": 1.0,
+      "dc_rho": -0.09,
+      "q_c": 2e-06,
+      "ha_sd": 0.06,
+      "beta_sd": 0.05,
+      "q_b": 1e-07,
+      "K_pair": 8.0,
+      "K_rating": 5.0,
+      "tau_p": 0.25,
+      "sig_res2": 2.0,
+      "newmgr_tau": 6.0
+    }
+  },
+  "note": "Frozen on dev data only; the holdout was not used to fit. Refit only with a recorded reason."
+}

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      var KEY = "matchmind-landing-theme";
+      var t = null;
+      try { t = localStorage.getItem(KEY); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="I built MatchMind to put honest numbers on a match. Each prediction gets a timestamp before the whistle, so it stays as it was.">
+  <title>MatchMind: football probabilities, locked before kickoff</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var t = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      var wide = window.matchMedia && matchMedia("(min-width: 48rem)").matches;
+      var href = wide
+        ? "img/match-desktop-" + t + ".webp"
+        : "img/match-phone-" + t + ".webp";
+      var l = document.createElement("link");
+      l.rel = "preload";
+      l.as = "image";
+      l.href = href;
+      l.type = "image/webp";
+      document.head.appendChild(l);
+    })();
+  </script>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">MatchMind</a>
+      <nav class="anchors" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#proof">Proof</a>
+        <a href="#leagues">Leagues</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn" href="https://matchmind.jericholabs.dev/matches">Open MatchMind</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="fade-up">
+          <h1 id="hero-title">Football probabilities,<br> locked before kickoff.</h1>
+          <p class="lede">I built MatchMind to put honest numbers on a match. Each prediction gets a timestamp before the whistle, so it stays as it was.</p>
+          <div class="hero-cta">
+            <a class="btn" href="https://matchmind.jericholabs.dev/matches">Open today's matches</a>
+            <a class="btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note">Probabilities, not tips. Times in WAT.</p>
+        </div>
+        <div class="hero-visual hero-stage" data-hero-stage>
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="frame desktop-frame" data-drift>
+            <div class="frame-chrome">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="frame-url">matchmind.jericholabs.dev</span>
+            </div>
+            <div class="frame-img">
+              <img class="img-dark" src="img/match-desktop-dark.webp" width="1760" height="1100" fetchpriority="high" alt="MatchMind match page for ADO Den Haag v Utrecht, with result, goals and market probabilities and a Locked timestamp">
+              <img class="img-light" src="img/match-desktop-light.webp" width="1760" height="1100" fetchpriority="high" alt="MatchMind match page for ADO Den Haag v Utrecht, with result, goals and market probabilities and a Locked timestamp">
+            </div>
+          </div>
+          <div class="phone-frame" data-drift>
+            <div class="bezel-bar" aria-hidden="true"></div>
+            <img class="img-dark" src="img/match-phone-dark.webp" width="780" height="1000" alt="MatchMind on a phone showing the ADO Den Haag v Utrecht match page with a Locked timestamp">
+            <img class="img-light" src="img/match-phone-light.webp" width="780" height="1000" alt="MatchMind on a phone showing the ADO Den Haag v Utrecht match page with a Locked timestamp">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="does-title">
+      <div class="wrap fade-up">
+        <h2 id="does-title">What it does</h2>
+        <div class="tiles">
+          <article class="tile">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 8v4l3 2"/></svg>
+            <h3>Result and goals</h3>
+            <p>The chance of a home win, a draw or an away win, and how many goals to expect.</p>
+          </article>
+          <article class="tile">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>
+            <h3>Markets</h3>
+            <p>Both teams to score, over and under, and more, each shown as a probability.</p>
+          </article>
+          <article class="tile">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14v-3M12 16V8M16 14v-2"/></svg>
+            <h3>Line-ups and shots</h3>
+            <p>See who starts and where the shots came from.</p>
+          </article>
+          <article class="tile">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16l5-5 4 3 8-8"/><path d="M15 6h5v5"/></svg>
+            <h3>Form and Elo</h3>
+            <p>Head to head, tables and Elo ratings are one tap away.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="show-title">
+      <div class="wrap fade-up">
+        <div class="showcase-head">
+          <h2 id="show-title">Inside the panel</h2>
+          <div class="seg" data-showcase role="tablist" aria-label="MatchMind screens">
+            <button type="button" role="tab" id="tab-matches" aria-controls="panel-matches" aria-selected="false" tabindex="-1">Matches</button>
+            <button type="button" role="tab" id="tab-match" aria-controls="panel-match" aria-selected="true" tabindex="0">Match page</button>
+            <button type="button" role="tab" id="tab-lineups" aria-controls="panel-lineups" aria-selected="false" tabindex="-1">Line-ups</button>
+            <button type="button" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1">Form and Elo</button>
+          </div>
+        </div>
+        <div class="desk-show" data-showcase>
+          <div role="tabpanel" id="panel-matches" aria-labelledby="tab-matches" hidden>
+            <div class="frame">
+              <div class="frame-chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">matchmind.jericholabs.dev</span></div>
+              <div class="frame-img">
+                <img class="img-dark" src="img/matches-desktop-dark.webp" width="2000" height="1119" loading="lazy" alt="MatchMind on desktop showing today's match list">
+                <img class="img-light" src="img/matches-desktop-light.webp" width="2000" height="1119" loading="lazy" alt="MatchMind on desktop showing today's match list">
+              </div>
+            </div>
+            <p class="caption">Today's matches, with the probabilities up front.</p>
+          </div>
+          <div role="tabpanel" id="panel-match" aria-labelledby="tab-match">
+            <div class="frame">
+              <div class="frame-chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">matchmind.jericholabs.dev</span></div>
+              <div class="frame-img">
+                <img class="img-dark" src="img/match-desktop-dark.webp" width="1600" height="1000" loading="lazy" alt="MatchMind match page with result, goals and market probabilities and a Locked timestamp">
+                <img class="img-light" src="img/match-desktop-light.webp" width="1600" height="1000" loading="lazy" alt="MatchMind match page with result, goals and market probabilities and a Locked timestamp">
+              </div>
+            </div>
+            <p class="caption">Result, goals and markets, with the time it was locked.</p>
+          </div>
+          <div role="tabpanel" id="panel-lineups" aria-labelledby="tab-lineups" hidden>
+            <div class="frame">
+              <div class="frame-chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">matchmind.jericholabs.dev</span></div>
+              <div class="frame-img">
+                <img class="img-dark" src="img/lineup-desktop-dark.webp" width="1760" height="1100" loading="lazy" alt="MatchMind line-ups and shot map">
+                <img class="img-light" src="img/lineup-desktop-light.webp" width="1760" height="1100" loading="lazy" alt="MatchMind line-ups and shot map">
+              </div>
+            </div>
+            <p class="caption">Line-ups and shot maps, once they are in.</p>
+          </div>
+          <div role="tabpanel" id="panel-form" aria-labelledby="tab-form" hidden>
+            <div class="frame">
+              <div class="frame-chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">matchmind.jericholabs.dev</span></div>
+              <div class="frame-img">
+                <img class="img-dark" src="img/formelo-desktop-dark.webp" width="1760" height="1100" loading="lazy" alt="MatchMind head to head record and Elo chart">
+                <img class="img-light" src="img/formelo-desktop-light.webp" width="1760" height="1100" loading="lazy" alt="MatchMind head to head record and Elo chart">
+              </div>
+            </div>
+            <p class="caption">Head to head and Elo, so you can see why.</p>
+          </div>
+        </div>
+        <div class="phone-show">
+          <div class="phone-strip" data-phone-strip>
+            <figure class="phone-slide">
+              <div class="phone-frame">
+                <div class="bezel-bar" aria-hidden="true"></div>
+                <img class="img-dark" src="img/matches-phone-dark.webp" width="780" height="1520" loading="lazy" alt="MatchMind on a phone showing today's matches">
+                <img class="img-light" src="img/matches-phone-light.webp" width="780" height="1520" loading="lazy" alt="MatchMind on a phone showing today's matches">
+              </div>
+              <figcaption class="caption">Today's matches, with the probabilities up front.</figcaption>
+            </figure>
+            <figure class="phone-slide">
+              <div class="phone-frame">
+                <div class="bezel-bar" aria-hidden="true"></div>
+                <img class="img-dark" src="img/match-phone-dark.webp" width="780" height="1000" loading="lazy" alt="MatchMind on a phone showing the ADO Den Haag v Utrecht match page with a Locked timestamp">
+                <img class="img-light" src="img/match-phone-light.webp" width="780" height="1000" loading="lazy" alt="MatchMind on a phone showing the ADO Den Haag v Utrecht match page with a Locked timestamp">
+              </div>
+              <figcaption class="caption">Result, goals and markets, with the time it was locked.</figcaption>
+            </figure>
+            <figure class="phone-slide">
+              <div class="phone-frame">
+                <div class="bezel-bar" aria-hidden="true"></div>
+                <img class="img-dark" src="img/table-phone-dark.webp" width="780" height="1006" loading="lazy" alt="MatchMind league table on a phone">
+                <img class="img-light" src="img/table-phone-light.webp" width="780" height="1006" loading="lazy" alt="MatchMind league table on a phone">
+              </div>
+              <figcaption class="caption">Tables that keep up with the matches.</figcaption>
+            </figure>
+          </div>
+          <div class="dots-nav" data-phone-dots>
+            <button type="button" aria-label="Show today's matches" aria-current="true"></button>
+            <button type="button" aria-label="Show a match page"></button>
+            <button type="button" aria-label="Show a league table"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap fade-up">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>I gather the match data</h3>
+            <p>Fixtures, form, line-ups and ratings, brought together for each game.</p>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>MatchMind S+ runs the numbers</h3>
+            <p>It turns that data into probabilities for the result, goals and markets.</p>
+          </li>
+          <li class="step is-proof">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>The prediction is locked</h3>
+            <p>Before kickoff it gets a date and a time in WAT. After that, it doesn't change.</p>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h3>Then you can check it</h3>
+            <p>Look back at what was locked and see how the match went.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="proof" aria-labelledby="proof-title">
+      <div class="wrap proof-grid fade-up">
+        <div>
+          <h2 id="proof-title">Locked means locked.</h2>
+          <p class="prose">Every prediction carries the date and time it was saved, always before kickoff. If a match has no lock time, don't treat it as a locked prediction.</p>
+          <p class="prose">Bookmaker odds show up only as a benchmark to compare against. MatchMind doesn't use them as advice.</p>
+        </div>
+        <aside class="example-card" aria-label="Example prediction card">
+          <span class="example-label">Example</span>
+          <h3>Team A v Team B</h3>
+          <div class="lock-row">
+            <span class="lock-stamp lock-draw" data-lock-stamp>
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                <circle cx="12" cy="16" r="1.2"/>
+              </svg>
+            </span>
+            <span class="mono small"><strong>Locked</strong> 29/11/2026, 14:02 WAT</span>
+          </div>
+          <p class="mono small muted" style="margin:0 0 0.75rem">Kickoff 16:30 WAT</p>
+          <div class="ex-bar" aria-hidden="true"><span class="h"></span><span class="d"></span><span class="a"></span></div>
+          <div class="ex-legend mono" aria-label="Example probabilities">
+            <span>Home 42%</span><span>Draw 28%</span><span>Away 30%</span>
+          </div>
+          <div class="timeline">
+            <div class="tl is-lock"><i></i>Locked</div>
+            <div class="tl"><i></i>Kickoff</div>
+            <div class="tl"><i></i>Full time</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="leagues" aria-labelledby="leagues-title">
+      <div class="wrap cover-grid fade-up">
+        <div>
+          <h2 id="leagues-title">Leagues I cover</h2>
+          <ul class="chips">
+            <li class="chip">Premier League, England</li>
+            <li class="chip">La Liga, Spain</li>
+            <li class="chip">Serie A, Italy</li>
+            <li class="chip">Bundesliga, Germany</li>
+            <li class="chip">Ligue 1, France</li>
+            <li class="chip">Eredivisie, Netherlands</li>
+            <li class="chip">Primeira Liga, Portugal</li>
+            <li class="chip">2. Bundesliga, Germany</li>
+            <li class="chip">Championship, England</li>
+            <li class="chip">Premiership, Scotland</li>
+            <li class="chip">Pro League, Belgium</li>
+            <li class="chip">Süper Lig, Turkey</li>
+            <li class="chip">UEFA Champions League, Europe</li>
+            <li class="chip">UEFA Europa League, Europe</li>
+            <li class="chip">Super League Greece, Greece</li>
+            <li class="chip">League One, England</li>
+            <li class="chip">League Two, England</li>
+            <li class="chip">Scottish League One, Scotland</li>
+            <li class="chip">Serie B, Italy</li>
+            <li class="chip">Segunda Division, Spain</li>
+          </ul>
+          </div>
+        <figure class="cover-phone">
+          <div class="phone-frame">
+            <div class="bezel-bar" aria-hidden="true"></div>
+            <img class="img-dark" src="img/table-phone-dark.webp" width="780" height="1006" loading="lazy" alt="MatchMind league table on a phone">
+            <img class="img-light" src="img/table-phone-light.webp" width="780" height="1006" loading="lazy" alt="MatchMind league table on a phone">
+          </div>
+          <figcaption class="caption">Tables that keep up with the matches.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap read-faq fade-up">
+        <div>
+          <h2 id="read-title">How to read MatchMind</h2>
+          <ul>
+            <li>A probability is an estimate, not a promise.</li>
+            <li>Upsets happen, and the numbers allow for them.</li>
+            <li>Every prediction is locked before kickoff.</li>
+            <li>Odds are a benchmark and nothing more.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 id="faq-title">FAQ</h2>
+          <div class="acc" data-acc>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q1">Does MatchMind tell me what to bet on?</button></h3>
+              <div class="panel" id="faq-1" role="region" aria-labelledby="faq-q1" hidden>
+                <p>No. It gives probabilities for football matches. What you do with them is your call, and it isn't betting advice.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2">What does a number like 60% mean?</button></h3>
+              <div class="panel" id="faq-2" role="region" aria-labelledby="faq-q2" hidden>
+                <p>It means the model sees that outcome happening about six times in ten matches like this one. The other four still happen.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">What is MatchMind S+?</button></h3>
+              <div class="panel" id="faq-3" role="region" aria-labelledby="faq-q3" hidden>
+                <p>It's the model behind the numbers. It reads the match data and turns it into probabilities for the result, goals and markets.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q4">Why do you show the lock time?</button></h3>
+              <div class="panel" id="faq-4" role="region" aria-labelledby="faq-q4" hidden>
+                <p>So you can see the prediction was saved before the match started and wasn't changed afterwards.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q5">Where do the odds come from?</button></h3>
+              <div class="panel" id="faq-5" role="region" aria-labelledby="faq-q5" hidden>
+                <p>They are bookmaker odds, shown as a benchmark so you can compare. They don't change the prediction.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-6" id="faq-q6">Which dates and times do you use?</button></h3>
+              <div class="panel" id="faq-6" role="region" aria-labelledby="faq-q6" hidden>
+                <p>Dates are day/month/year and times are in WAT, West Africa Time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section close" aria-labelledby="close-title">
+      <div class="wrap fade-up">
+        <h2 id="close-title">Today's matches are ready.</h2>
+        <a class="btn" href="https://matchmind.jericholabs.dev/matches">Open MatchMind</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="wordmark" href="index.html">MatchMind</a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#how">How it works</a>
+          <a href="#proof">Proof</a>
+          <a href="#leagues">Leagues</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://matchmind.jericholabs.dev/matches">Open MatchMind</a>
+        </nav>
+      </div>
+      <p class="legal">MatchMind gives probabilities for football matches. It is not betting advice. 18+ only. If betting stops being fun, please talk to someone.</p>
+      <p class="muted small">MatchMind S+ · 2026</p>
+    </div>
+  </footer>
+  <script src="landing.js" defer></script>
+</body>
+</html>

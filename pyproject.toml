@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matchmind"
+version = "0.1.0"
+description = "Football match probabilities, locked before kickoff."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Prince Godsplan" }]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pandas", "fastapi", "httpx", "itsdangerous"]
+
+[project.urls]
+Homepage = "https://matchmind.jericholabs.dev"
+Repository = "https://github.com/PrinceGOdsplan/matchmind"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+matchmind = ["model/weights.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
